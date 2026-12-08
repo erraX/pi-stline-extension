@@ -14,7 +14,8 @@
  *
  * Data comes from pi's session: usage totals and cost are summed over the
  * session entries (the same convention as pi's built-in footer), context
- * occupancy from ctx.getContextUsage(), model and thinking from ctx.model and
+ * occupancy scanned from the branch's assistant usage reports (see context.ts
+ * for why not ctx.getContextUsage()), model and thinking from ctx.model and
  * pi.getThinkingLevel(), the title from the session name. Git is read with `git rev-parse --abbrev-ref HEAD --git-dir --git-common-dir` (the
  * worktree marker) and `git diff --numstat HEAD` (the +/- totals), cached and
  * refreshed on session start, branch change, file-changing tool calls, when
@@ -28,6 +29,7 @@
 
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { parseColor } from "@earendil-works/pi-tui";
+import { contextTokensFromBranch } from "./context.ts";
 import type { StatusContext } from "./format.ts";
 import { type Exec, type GitInfo, readGitInfo } from "./git.ts";
 import { type Painter, renderRows } from "./line.ts";
@@ -57,6 +59,7 @@ export default function (pi: ExtensionAPI) {
 	let gitDebounce: ReturnType<typeof setTimeout> | undefined;
 	let gitPoll: ReturnType<typeof setInterval> | undefined;
 	let statsCache: { key: string; totals: UsageTotals } | undefined;
+	let contextCache: { key: string; tokens: number | undefined } | undefined;
 
 	const rerender = () => requestRender?.();
 
@@ -110,6 +113,16 @@ export default function (pi: ExtensionAPI) {
 		return totals;
 	}
 
+	/** Context occupancy from the branch's sane usage reports; cached by the branch tail. */
+	function contextTokens(ctx: ExtensionContext): number | undefined {
+		const branch = ctx.sessionManager.getBranch();
+		const key = `${branch.length}:${branch.at(-1)?.id ?? ""}`;
+		if (contextCache?.key === key) return contextCache.tokens;
+		const tokens = contextTokensFromBranch(branch);
+		contextCache = { key, tokens };
+		return tokens;
+	}
+
 	pi.on("tool_execution_end", async (event) => {
 		if (GIT_REFRESH_TOOLS.has(event.toolName)) scheduleGitRefresh();
 	});
@@ -145,7 +158,7 @@ export default function (pi: ExtensionAPI) {
 				invalidate() {},
 				render(width: number): string[] {
 					const totals = sessionTotals(ctx);
-					const usage = ctx.getContextUsage();
+					const tokens = contextTokens(ctx);
 					const context: StatusContext = {
 						cwd: ctx.cwd,
 						title: ctx.sessionManager.getSessionName() || undefined,
@@ -153,8 +166,8 @@ export default function (pi: ExtensionAPI) {
 						modelId: ctx.model?.id,
 						hasThinking: ctx.model?.reasoning,
 						thinking: pi.getThinkingLevel(),
-						promptTokens: usage?.tokens ?? undefined,
-						contextWindowTokens: usage?.contextWindow || ctx.model?.contextWindow || undefined,
+						promptTokens: tokens,
+						contextWindowTokens: ctx.model?.contextWindow || undefined,
 						inputTokens: totals.input,
 						outputTokens: totals.output > 0 ? totals.output : undefined,
 						cacheReadTokens: totals.cacheRead,

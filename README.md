@@ -22,7 +22,8 @@ $0.75 · 90% · ↑ 12k │   ██████████░░░░░░�
 
 Data comes from pi's session: usage totals and cost are summed over the
 session entries (same convention as pi's built-in footer), context occupancy
-from `ctx.getContextUsage()`, git from `git rev-parse` + `git diff --numstat
+scanned from the branch's assistant usage reports (output-only glitch reports
+ignored, compaction resets the window), git from `git rev-parse` + `git diff --numstat
 HEAD` (never on the render path; refreshed on session start, branch change,
 file-changing tool calls, when the agent settles, and every 10 s).
 
@@ -36,6 +37,7 @@ The icons are Nerd Font glyphs; use a Nerd Font in your terminal.
 | File | Responsibility |
 | --- | --- |
 | `index.ts` | Extension wiring: data collection, refresh triggers, the footer factory |
+| `context.ts` | Context occupancy: the high-water mark of the branch's sane usage reports |
 | `format.ts` | Pure item builders (location, title, usage, context bar, model) and the gradient |
 | `line.ts` | The layout engine: elastic reflow, left/right fitting, ANSI-aware truncation |
 | `git.ts` | Branch, worktree marker, and tracked diff totals, behind an injected `exec` |
