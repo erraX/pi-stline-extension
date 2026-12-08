@@ -1,7 +1,7 @@
 {
   "name": "pi-stline-extension",
   "version": "0.1.0",
-  "description": "Two-sided status line for pi: location, p10k-style git status, working state | model, context battery",
+  "description": "Status line extensions for pi: sigma's two-row footer (location, git, usage | elastic context bar, model) plus a p10k-style alternative",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -17,11 +17,11 @@
     "statusline"
   ],
   "scripts": {
-    "test": "node --test 'extensions/**/*.test.ts'"
+    "test": "node --test '*.test.ts'"
   },
   "pi": {
     "extensions": [
-      "./extensions/codex-footer/index.ts"
+      "./index.ts"
     ]
   },
   "peerDependencies": {
