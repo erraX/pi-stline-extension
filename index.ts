@@ -1,5 +1,5 @@
 /**
- * Sigma's status line, on pi. Two fixed rows plus one row per extension status:
+ * The status line: two fixed rows plus one row per extension status:
  *
  *    ~/work/my-app    main (worktree)  +21 -3                    footer polish
  *   $0.75 · 90% · ↑ 12k │   ████████░░░░░░░░░░░░ 130k/260k · 50%    kimi-k3 · high
@@ -10,19 +10,17 @@
  * a pipe, then the context bar - green through yellow to red as the window
  * fills, reflowing into every leftover column between six and twenty cells -
  * with the model and thinking level right-aligned. Extra statuses set by other
- * extensions (plan mode, …) each get their own row below, like sigma's
- * contributors.
+ * extensions (plan mode, …) each get their own row below.
  *
  * Data comes from pi's session: usage totals and cost are summed over the
  * session entries (the same convention as pi's built-in footer), context
  * occupancy from ctx.getContextUsage(), model and thinking from ctx.model and
- * pi.getThinkingLevel(), the title from the session name. Git is sigma's own
- * read: `git rev-parse --abbrev-ref HEAD --git-dir --git-common-dir` (the
+ * pi.getThinkingLevel(), the title from the session name. Git is read with `git rev-parse --abbrev-ref HEAD --git-dir --git-common-dir` (the
  * worktree marker) and `git diff --numstat HEAD` (the +/- totals), cached and
  * refreshed on session start, branch change, file-changing tool calls, when
  * the agent settles, and every 10s. Rendering never runs git.
  *
- * Sigma's Cursor-only items - fast mode, the max-mode dot, the "Next run" row,
+ * Cursor-only items - fast mode, the max-mode dot, the "Next run" row,
  * the child-usage note - have no pi data source and are left out.
  *
  * The icons are Nerd Font glyphs; use a Nerd Font in your terminal.

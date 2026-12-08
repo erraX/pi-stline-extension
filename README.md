@@ -1,7 +1,6 @@
 # pi-stline-extension
 
-A replica of [sigma](https://github.com/erraX/sigma)'s status line (footer)
-for [pi](https://pi.dev): two fixed rows, plus one row per extension status.
+A two-row status line (footer) for [pi](https://pi.dev), plus one row per extension status.
 
 ```
   ~/work/my-app    main (worktree)  +21 -3                        footer polish
@@ -18,7 +17,7 @@ $0.75 · 90% · ↑ 12k │   ██████████░░░░░░�
   leftover column between 6 and 20 cells. Model and thinking level sit
   right-aligned, the level in the theme's per-level color.
 - **Extra rows**: statuses other extensions set via `ctx.ui.setStatus()`
-  (plan mode, …) each get their own row below, like sigma's contributors.
+  (plan mode, …) each get their own row below.
   The built-in `mcp` status is hidden.
 
 Data comes from pi's session: usage totals and cost are summed over the
@@ -27,7 +26,7 @@ from `ctx.getContextUsage()`, git from `git rev-parse` + `git diff --numstat
 HEAD` (never on the render path; refreshed on session start, branch change,
 file-changing tool calls, when the agent settles, and every 10 s).
 
-Sigma's Cursor-only items - fast mode, the max-mode dot, the "Next run" row,
+Cursor-only items - fast mode, the max-mode dot, the "Next run" row,
 the child-usage note - have no pi data source and are left out.
 
 The icons are Nerd Font glyphs; use a Nerd Font in your terminal.

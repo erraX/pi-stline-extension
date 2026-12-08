@@ -1,7 +1,7 @@
 {
   "name": "pi-stline-extension",
   "version": "0.1.0",
-  "description": "Status line extensions for pi: sigma's two-row footer (location, git, usage | elastic context bar, model) plus a p10k-style alternative",
+  "description": "A two-row status line for pi: (location, git, usage | elastic context bar, model)",
   "type": "module",
   "license": "MIT",
   "repository": {

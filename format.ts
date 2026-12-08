@@ -1,8 +1,8 @@
 /**
- * Sigma's footer items, ported from sigma's src/core/status/format.ts.
+ * The footer items.
  *
  * Pure formatting: builders return plain text plus themed `parts`; line.ts
- * paints and lays them out. Cursor-only fields from sigma (fast mode, max
+ * paints and lays them out. Cursor-only fields (fast mode, max
  * mode, next-run model, child-usage note) are dropped - pi has no such data.
  */
 

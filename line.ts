@@ -1,12 +1,11 @@
 /**
- * Sigma's footer layout, ported from sigma's src/core/status/line.ts.
+ * The footer layout.
  *
  * Two fixed rows - location left with the title right, then the usage
  * cluster, the elastic context bar and the model - plus one row per extra
- * status. Where sigma's StatusLine store had callers push patches, this
- * port is a pure function: the extension pulls fresh values every render.
+ * status. A pure function: the extension pulls fresh values every render.
  *
- * Width accounting is sigma's own (ambiguous-width glyphs like │ ↑ count as
+ * Width accounting is its own (ambiguous-width glyphs like │ ↑ count as
  * two columns), which pi-tui's renderer counts as one: a row fitted here is
  * therefore never wider than `width` under either accounting, so the
  * differential renderer never sees a wrap.

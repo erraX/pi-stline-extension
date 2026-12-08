@@ -1,6 +1,5 @@
 /**
- * Sigma's git footer data, ported from sigma's src/core/status/git.ts and
- * made async: branch, linked-worktree marker, and tracked diff totals vs
+ * The footer's git data, made async: branch, linked-worktree marker, and tracked diff totals vs
  * HEAD, all absent outside a repository. The `exec` seam is pi.exec in the
  * extension and a spawnSync adapter in tests.
  */

@@ -15,7 +15,7 @@ const syncExec: Exec = async (command, args, { cwd, timeout }) => {
 const temps: string[] = [];
 
 function tempDir(): string {
-	const dir = mkdtempSync(join(tmpdir(), "sigma-footer-git-"));
+	const dir = mkdtempSync(join(tmpdir(), "stline-git-"));
 	temps.push(dir);
 	return dir;
 }
